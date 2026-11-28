@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICO INTERNATIONAL | হজ ও ওমরাহ</title>
+
+<style>
+:root {
+    --green: #073d32;
+    --gold: #d6b56d;
+    --light: #f7f8f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Noto Sans Bengali", "SolaimanLipi", Arial, sans-serif;
+    background: var(--light);
+    color: #26352f;
+    line-height: 1.8;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+    background: var(--green);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.logo small {
+    display: block;
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--green);
+    padding: 12px 24px;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* প্রধান অংশ */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(3,35,28,.92), rgba(3,35,28,.40)),
+    url("https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 700px;
+    padding: 100px 0;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 62px);
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+    font-size: 18px;
+    color: #eee;
+    margin-bottom: 30px;
+}
+
+.hero-label {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* সাধারণ অংশ */
+
+section { padding: 85px 0; }
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading small {
+    color: #987536;
+    font-weight: bold;
+}
+
+.heading h2 {
+    font-size: 34px;
+    color: var(--green);
+    margin: 10px 0;
+}
+
+.heading p { color: #777; }
+
+/* সেবাসমূহ */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px #0000000d;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+/* আমাদের সম্পর্কে */
+
+.about { background: white; }
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.about-grid img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about-text h2 {
+    color: var(--green);
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.about-text p {
+    color: #666;
+    margin-bottom: 18px;
+}
+
+/* প্যাকেজ */
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.package-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #00000010;
+    transition: .3s;
+}
+
+.package-card:hover {
+    transform: translateY(-6px);
+}
+
+.package-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.package-content { padding: 24px; }
+
+.package-content h3 {
+    color: var(--green);
+    font-size: 22px;
+}
+
+.package-content p {
+    color: #777;
+    margin: 12px 0;
+}
+
+.price {
+    color: #94702f;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.package-content .btn {
+    display: block;
+    text-align: center;
+}
+
+/* কেন আমাদের বেছে নেবেন */
+
+.why {
+    background: var(--green);
+    color: white;
+}
+
+.why .heading h2 { color: white; }
+.why .heading p { color: #ddd; }
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.why-item { padding: 20px; }
+
+.why-item h3 {
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+/* যোগাযোগ */
+
+.contact { background: white; }
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info h2 {
+    color: var(--green);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin: 16px 0;
+    color: #666;
+}
+
+.contact-form {
+    background: var(--light);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button { width: 100%; }
+
+/* ফুটার */
+
+footer {
+    background: #042c24;
+    color: white;
+    padding: 45px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 30px;
+}
+
+footer h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+footer a {
+    display: block;
+    color: #ddd;
+    margin-bottom: 8px;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #315349;
+    padding-top: 20px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+/* হোয়াটসঅ্যাপ */
+
+.whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    background: #25d366;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    z-index: 999;
+}
+
+/* মোবাইল */
+
+@media(max-width: 850px) {
+    .menu-btn { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: var(--green);
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    .nav-links.active { display: flex; }
+
+    .services-grid,
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .packages-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .about-grid,
+    .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 550px) {
+    .hero { min-height: 550px; }
+
+    .hero h1 { font-size: 38px; }
+
+    .services-grid,
+    .packages-grid,
+    .why-grid,
+    .footer-grid { grid-template-columns: 1fr; }
+
+    .heading h2 { font-size: 28px; }
+
+    .about-grid img { height: 300px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- মেনু -->
+<header>
+<div class="container navbar">
+
+    <a href="#home" class="logo">
+        ICO INTERNATIONAL
+        <small>হজ • ওমরাহ • ভ্রমণ</small>
+    </a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">হোম</a></li>
+        <li><a href="#about" onclick="closeMenu()">আমাদের সম্পর্কে</a></li>
+        <li><a href="#services" onclick="closeMenu()">সেবাসমূহ</a></li>
+        <li><a href="#packages" onclick="closeMenu()">প্যাকেজ</a></li>
+        <li><a href="#contact" onclick="closeMenu()">যোগাযোগ</a></li>
+        <li><a href="#contact" class="btn" onclick="closeMenu()">যোগাযোগ করুন</a></li>
+    </ul>
+
+</div>
+</header>
+
+<!-- হোম -->
+<section class="hero" id="home">
+<div class="container">
+    <div class="hero-content">
+
+        <div class="hero-label">আপনার বিশ্বস্ত ভ্রমণ সহযোগী</div>
+
+        <h1>
+            আপনার যাত্রা,<br>
+            <span>আমাদের দায়িত্ব।</span>
+        </h1>
+
+        <p>
+            পবিত্র হজ ও ওমরাহ থেকে শুরু করে
+            আন্তর্জাতিক ভ্রমণ, ভিসা এবং বিমান টিকিটের
+            সেবায় আমরা আছি আপনার পাশে।
+        </p>
+
+        <a href="#packages" class="btn">প্যাকেজ দেখুন →</a>
+        <a href="#contact" class="btn">আমাদের সাথে কথা বলুন</a>
+
+    </div>
+</div>
+</section>
+
+<!-- সেবা -->
+<section id="services">
+<div class="container">
+
+    <div class="heading">
+        <small>আমাদের সেবাসমূহ</small>
+        <h2>আপনার প্রয়োজনেই আমাদের আয়োজন</h2>
+        <p>আপনার ভ্রমণকে সহজ ও সুন্দর করতে আমাদের বিভিন্ন সেবা।</p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="icon">🕋</div>
+            <h3>পবিত্র হজ</h3>
+            <p>হজযাত্রার পরিকল্পনা ও প্রয়োজনীয় ভ্রমণ ব্যবস্থাপনা।</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🤲</div>
+            <h3>পবিত্র ওমরাহ</h3>
+            <p>ব্যক্তি ও পরিবারের জন্য বিভিন্ন ওমরাহ প্যাকেজ।</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">✈️</div>
+            <h3>বিমান টিকিট</h3>
+            <p>দেশি ও আন্তর্জাতিক রুটের বিমান টিকিটের ব্যবস্থা।</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🌍</div>
+            <h3>ভিসা সহায়তা</h3>
+            <p>বিভিন্ন দেশের ভিসা আবেদন ও প্রয়োজনীয় কাগজপত্রের সহায়তা।</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- আমাদের সম্পর্কে -->
+<section class="about" id="about">
+<div class="container about-grid">
+
+    <div>
+        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=85"
+             alt="পবিত্র কাবা শরিফ">
+    </div>
+
+    <div class="about-text">
+        <small>আমাদের পরিচয়</small>
+        <h2>ICO INTERNATIONAL-এ আপনাকে স্বাগতম</h2>
+
+        <p>
+            ICO INTERNATIONAL বাংলাদেশের একটি ভ্রমণসেবা প্রতিষ্ঠান।
+            পবিত্র হজ, ওমরাহ, ভিসা সহায়তা, বিমান টিকিট
+            এবং আন্তর্জাতিক ভ্রমণসেবা নিয়ে আমরা কাজ করি।
+        </p>
+
+        <p>
+            আমাদের লক্ষ্য হলো প্রতিটি গ্রাহককে সঠিক তথ্য,
+            প্রয়োজনীয় সহযোগিতা এবং সুন্দর ভ্রমণ পরিকল্পনা
+            প্রদান করা।
+        </p>
+
+        <a href="#contact" class="btn">আমাদের সাথে যোগাযোগ করুন</a>
+    </div>
+
+</div>
+</section>
+
+<!-- প্যাকেজ -->
+<section id="packages">
+<div class="container">
+
+    <div class="heading">
+        <small>আমাদের ভ্রমণ আয়োজন</small>
+        <h2>জনপ্রিয় ভ্রমণ প্যাকেজ</h2>
+        <p>আপনার প্রয়োজন ও সামর্থ্য অনুযায়ী পছন্দ করুন।</p>
+    </div>
+
+    <div class="packages-grid">
+
+        <div class="package-card">
+            <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=80"
+                 alt="মক্কা">
+            <div class="package-content">
+                <h3>ইকোনমি ওমরাহ প্যাকেজ</h3>
+                <p>সাশ্রয়ী খরচে পবিত্র ওমরাহ পালনের ভ্রমণ আয়োজন।</p>
+                <div class="price">মূল্য জানতে যোগাযোগ করুন</div>
+                <a href="#contact" class="btn">বিস্তারিত জানুন</a>
+            </div>
+        </div>
+
+        <div class="package-card">
+            <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80"
+                 alt="মদিনা">
+            <div class="package-content">
+                <h3>স্ট্যান্ডার্ড ওমরাহ প্যাকেজ</h3>
+                <p>আরামদায়ক ভ্রমণের জন্য পরিকল্পিত আয়োজন।</p>
+                <div class="price">মূল্য জানতে যোগাযোগ করুন</div>
+                <a href="#contact" class="btn">বিস্তারিত জানুন</a>
+            </div>
+        </div>
+
+        <div class="package-card">
+            <img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80"
+                 alt="ইসলামিক স্থাপত্য">
+            <div class="package-content">
+                <h3>প্রিমিয়াম ওমরাহ প্যাকেজ</h3>
+                <p>উন্নত ভ্রমণ সুবিধা ও বিশেষ আয়োজন।</p>
+                <div class="price">মূল্য জানতে যোগাযোগ করুন</div>
+                <a href="#contact" class="btn">বিস্তারিত জানুন</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- কেন আমাদের বেছে নেবেন -->
+<section class="why">
+<div class="container">
+
+    <div class="heading">
+        <small>আমাদের প্রতিশ্রুতি</small>
+        <h2>কেন আমাদের বেছে নেবেন?</h2>
+        <p>আপনার ভ্রমণ পরিকল্পনায় আমরা দিতে চাই আন্তরিক সহযোগিতা।</p>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-item">
+            <div class="icon">🤝</div>
+            <h3>ব্যক্তিগত সহযোগিতা</h3>
+            <p>ভ্রমণ পরিকল্পনায় প্রয়োজনীয় সহায়তা।</p>
+        </div>
+
+        <div class="why-item">
+            <div class="icon">📋</div>
+            <h3>সঠিক তথ্য</h3>
+            <p>প্যাকেজ ও ভ্রমণ সম্পর্কে পরিষ্কার তথ্য।</p>
+        </div>
+
+        <div class="why-item">
+            <div class="icon">🕋</div>
+            <h3>ওমরাহ ব্যবস্থাপনা</h3>
+            <p>পবিত্র যাত্রার জন্য প্রয়োজনীয় সহযোগিতা।</p>
+        </div>
+
+        <div class="why-item">
+            <div class="icon">🌐</div>
+            <h3>বিভিন্ন ভ্রমণসেবা</h3>
+            <p>দেশ-বিদেশের ভ্রমণ পরিকল্পনায় সহায়তা।</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- যোগাযোগ -->
+<section class="contact" id="contact">
+<div class="container">
+
+    <div class="heading">
+        <small>যোগাযোগ</small>
+        <h2>আপনার যাত্রা পরিকল্পনা শুরু করুন</h2>
+        <p>আপনার প্রয়োজন আমাদের জানান। আমরা সহযোগিতা করতে প্রস্তুত।</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+            <h2>ICO INTERNATIONAL</h2>
+
+            <p>📍 <b>ঠিকানা:</b> পুরানা পল্টন, ঢাকা, বাংলাদেশ</p>
+
+            <p>📞 <b>মোবাইল:</b> +880 1XXXXXXXXX</p>
+
+            <p>✉️ <b>ইমেইল:</b> your-email@example.com</p>
+
+            <p>🕒 <b>অফিস সময়:</b> আপনার অফিস সময় এখানে লিখুন</p>
+
+            <p>
+                হজ, ওমরাহ, ভিসা কিংবা বিমান টিকিট সম্পর্কে
+                জানতে আমাদের সাথে যোগাযোগ করুন।
+            </p>
+        </div>
+
+        <form class="contact-form" onsubmit="sendInquiry(event)">
+
+            <input type="text" id="name"
+                   placeholder="আপনার সম্পূর্ণ নাম" required>
+
+            <input type="tel" id="phone"
+                   placeholder="আপনার মোবাইল নম্বর" required>
+
+            <input type="email" id="email"
+                   placeholder="আপনার ইমেইল ঠিকানা">
+
+            <select id="service" required>
+                <option value="">আপনি কোন সেবা নিতে চান?</option>
+                <option>হজ প্যাকেজ</option>
+                <option>ওমরাহ প্যাকেজ</option>
+                <option>বিমান টিকিট</option>
+                <option>ভিসা সহায়তা</option>
+                <option>আন্তর্জাতিক ভ্রমণ</option>
+                <option>অন্যান্য</option>
+            </select>
+
+            <textarea id="message"
+                      placeholder="আপনার ভ্রমণ সম্পর্কে বিস্তারিত লিখুন"></textarea>
+
+            <button type="submit" class="btn">
+                হোয়াটসঅ্যাপে তথ্য পাঠান →
+            </button>
+
+        </form>
+
+    </div>
+</div>
+</section>
+
+<!-- ফুটার -->
+<footer>
+<div class="container">
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>ICO INTERNATIONAL</h3>
+            <p>
+                পবিত্র হজ, ওমরাহ এবং আন্তর্জাতিক ভ্রমণসেবায়
+                আপনার বিশ্বস্ত সহযোগী।
+            </p>
+        </div>
+
+        <div>
+            <h3>প্রয়োজনীয় লিংক</h3>
+            <a href="#home">হোম</a>
+            <a href="#about">আমাদের সম্পর্কে</a>
+            <a href="#services">সেবাসমূহ</a>
+            <a href="#packages">প্যাকেজ</a>
+        </div>
+
+        <div>
+            <h3>আমাদের সেবা</h3>
+            <a href="#services">হজ</a>
+            <a href="#services">ওমরাহ</a>
+            <a href="#services">বিমান টিকিট</a>
+            <a href="#services">ভিসা সহায়তা</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © <span id="year"></span> ICO INTERNATIONAL। সর্বস্বত্ব সংরক্ষিত।
+    </div>
+
+</div>
+</footer>
+
+<!-- হোয়াটসঅ্যাপ -->
+<a class="whatsapp"
+   href="https://wa.me/8801XXXXXXXXX"
+   target="_blank">
+   হোয়াটসঅ্যাপে যোগাযোগ করুন
+</a>
+
+<script>
+
+const WHATSAPP_NUMBER = "8801XXXXXXXXX";
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+function sendInquiry(event) {
+    event.preventDefault();
+
+    if (WHATSAPP_NUMBER === "8801XXXXXXXXX") {
+        alert("প্রথমে আপনার আসল হোয়াটসঅ্যাপ নম্বর কোডে যোগ করুন।");
+        return;
+    }
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const email = document.getElementById("email").value;
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value;
+
+    const text = `
+ICO INTERNATIONAL - গ্রাহকের তথ্য
+
+নাম: ${name}
+মোবাইল: ${phone}
+ইমেইল: ${email}
+সেবা: ${service}
+বিস্তারিত: ${message}
+`;
+
+    const url = "https://wa.me/" + WHATSAPP_NUMBER +
+                "?text=" + encodeURIComponent(text);
+
+    window.open(url, "_blank");
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
